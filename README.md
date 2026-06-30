@@ -24,8 +24,9 @@ Getting into fastboot: `docs/FASTBOOT-ENTRY.md`.
 ```
 build.sh      # pack boot.img (mkbootimg, stock geometry, appended DTB)
 profiles/     # ram-nfs.env, emmc-slot.env  (cmdline + ramdisk)
+lk2nd/        # build.sh + apq8053-poly-gc8.dts  (open 2nd-stage LK / own fastboot)
 tools/        # gc8ctl.sh  (+ edl/fastboot helpers)
-docs/         # NFS-DEV, KERNEL-SLOT, FASTBOOT-ENTRY
+docs/         # NFS-DEV, KERNEL-SLOT, FASTBOOT-ENTRY, LK2ND
 out/          # build output (gitignored)
 ```
 Needs `mkbootimg` (`$MKBOOTIMG`) and the kernel build tree (`$GC8_ROOT`).

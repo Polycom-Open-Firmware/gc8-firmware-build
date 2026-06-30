@@ -1,0 +1,36 @@
+// SPDX-License-Identifier: GPL-2.0-only
+/*
+ * Polycom GC8 ("ulcc") - Qualcomm APQ8053 (MSM8953 family), single-slot,
+ * appended-DTB boot scheme, secure:no (unsigned bootloaders run).
+ *
+ * Selected by stock LK best-match via qcom,msm-id/board-id/pmic-id below
+ * (mirrors the stock active DTB APQ8053_PMI8952_MTP: msm-id 0x130,
+ * board-id 0x08, pmic PMI8952). Console = BLSP1_UART0 @ 0x78AF000 (ttyMSM0),
+ * which is already the lk2nd msm8953 default debug UART - no override needed.
+ *
+ * Build (secure:no, appended-DTB / no QCDT):
+ *   make TOOLCHAIN_PREFIX=arm-none-eabi- LK2ND_QCDTBS="" \
+ *        LK2ND_FORCE_FASTBOOT=1 lk2nd-msm8953
+ * RAM test (no flash):  fastboot boot build-lk2nd-msm8953/lk2nd.img
+ *
+ * Lives in lk2nd at: lk2nd/device/dts/msm8953/apq8053-poly-gc8.dts
+ * (also add the .dtb to ADTBS in that dir's rules.mk). build.sh does this.
+ */
+
+/dts-v1/;
+
+#include <skeleton64.dtsi>
+#include <lk2nd.dtsi>
+
+/ {
+	qcom,msm-id = <QCOM_ID_APQ8053 0>;
+	qcom,board-id = <QCOM_BOARD_ID_MTP 0>;
+	qcom,pmic-id = <0x10016 0x11 0x00 0x00>;	/* PMI8952 */
+};
+
+&lk2nd {
+	model = "Polycom GC8";
+	compatible = "poly,gc8";
+
+	lk2nd,dtb-files = "apq8053-poly-gc8";
+};
