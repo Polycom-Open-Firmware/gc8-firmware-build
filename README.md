@@ -6,6 +6,11 @@ Image packaging + dev/recovery tools for the **Polycom GC8**
 Kernel from `gc8-kernel-patches`, rootfs from `gc8-rootfs`. Unlike the i.MX
 TC8/C60, GC8 is Qualcomm: LK/aboot, `fastboot`/EDL, `secure:no`.
 
+> **Display note:** this is a fancy display with the SOM acting as a video/HDMI
+> capture card — the panel is effectively an external USB monitor
+> (`SoC -> USB -> DisplayLink DL4101 -> LVDS -> LT2911R -> DSI -> panel`), not a
+> DSI panel the SoC scans out to. See `docs/DISPLAY.md`.
+
 ## What it does
 - Packs the mainline kernel + GC8 DTB into a stock-geometry Android `boot.img`
   (`build.sh`, via `mkbootimg`).
@@ -26,7 +31,7 @@ build.sh      # pack boot.img (mkbootimg, stock geometry, appended DTB)
 profiles/     # ram-nfs.env, emmc-slot.env  (cmdline + ramdisk)
 lk2nd/        # build.sh + apq8053-poly-gc8.dts  (open 2nd-stage LK / own fastboot)
 tools/        # gc8ctl.sh  (+ edl/fastboot helpers)
-docs/         # NFS-DEV, KERNEL-SLOT, FASTBOOT-ENTRY, LK2ND
+docs/         # NFS-DEV, KERNEL-SLOT, FASTBOOT-ENTRY, LK2ND, DISPLAY
 out/          # build output (gitignored)
 ```
 Needs `mkbootimg` (`$MKBOOTIMG`) and the kernel build tree (`$GC8_ROOT`).
